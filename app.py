@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
 import professor_service
+import disciplina_service
 
 
 app = Flask(__name__)
@@ -96,6 +97,36 @@ def novo_professor():
     return render_template("professor/forme.html", professor=None)
 
 
+
+@app.route("/disciplina/")
+def listar_disciplina():
+    disciplina = disciplina_service.listar()
+    return render_template("disciplina/disciplina_listar.html", disciplina=disciplina)
+
+
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+    id_disciplina = request.form["id"]
+    nome = request.form["nome"]
+    cargahoraria = request.form["cargahoraria"]
+    semestre = request.form["semestre"]
+
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, cargahoraria, semestre)
+    # Próxima aula: se o id vier preenchido, editar o aluno
+
+
+    return redirect("/disciplina/")
+
+
+
+
+
+@app.route("/disciplina/novo")
+def novo_disciplina():
+    return render_template("disciplina/former.html", disciplina=None)
 
 
 
