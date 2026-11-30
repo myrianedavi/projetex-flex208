@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
+import professor_service
+
 
 app = Flask(__name__)
 
@@ -9,35 +11,23 @@ app = Flask(__name__)
 def index():
     return render_template("index.html", titulo="Minha primeira aplicação Flask")
 
-
-
-
-
-
 @app.route("/sobre")
 def sobre():
     return render_template("sobre.html")
-
 
 @app.route("/ola/<nome>")
 def ola(nome):
     return render_template("ola.html", nome=nome)
 
-
-
-
-
 @app.route("/idade/<int:idade>")
 def idade(idade):
     return render_template("idade.html", idade=idade)
-
 
 @app.route("/disciplinas")
 def disciplinas():
     lista = ["Progamação Web", "Banco de Dados",
              "Redes", "Inglês Técnico"]
     return render_template("disciplinas.html", disciplinas=lista)
-
 
 @app.route("/tabuada/<int:n>")
 def tabuada(n):
@@ -47,28 +37,19 @@ def tabuada(n):
 def tabuadas():
     return render_template("tabuadas.html")
 
-
-
 @app.route("/aluno/")
 def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
-
-
-
 
 @app.route("/curso/")
 def listar_curso():
     curso = curso_service.listar()
     return render_template("curso/lista.html", curso=curso)
 
-
-
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
-
-
 
 @app.route("/aluno/salvar", methods=["POST"])
 def salvar_aluno():
@@ -76,7 +57,6 @@ def salvar_aluno():
     nome = request.form["nome"]
     telefone = request.form["telefone"]
     cidade = request.form["cidade"]
-
 
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
@@ -86,6 +66,34 @@ def salvar_aluno():
     return redirect("/aluno/")
 
 
+@app.route("/professor/")
+def listar_professor():
+    professor = professor_service.listar()
+    return render_template("professor/list.html", professor=professor)
+
+
+
+@app.route("/professor/salvar", methods=["POST"])
+def salvar_professor():
+    id_professor = request.form["id"]
+    nome = request.form["nome"]
+    email = request.form["email"]
+    titulação = request.form["titulacao"]
+
+
+    if id_professor == "":
+        professor_service.cadastrar(nome, email, titulação)
+    # Próxima aula: se o id vier preenchido, editar o aluno
+
+
+    return redirect("/professor/")
+
+
+
+
+@app.route("/professor/novo")
+def novo_professor():
+    return render_template("professor/forme.html", professor=None)
 
 
 

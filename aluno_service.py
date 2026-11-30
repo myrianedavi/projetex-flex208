@@ -14,7 +14,7 @@ def cadastrar(nome, telefone, cidade):
     if len(lista_aluno) == 0:
         novo_id = 1
     else:
-        ultimo = lista_aluno[-1]
+        ultimo = lista_a[-1]
         novo_id = ultimo["id"] + 1
 
 
