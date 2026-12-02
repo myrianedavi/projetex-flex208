@@ -23,7 +23,7 @@
       <div class="card-body p-0">
         <table class="table table-striped table-hover mb-0">
           <thead class="table-dark">
-            <tr><th>Id</th><th>Nome</th><th>Telefone</th></tr>
+            <tr><th>Id</th><th>Nome</th><th>Área</th><th>Ações</th></tr>
           </thead>
           <tbody>
             {% for curso in curso %}
@@ -31,10 +31,14 @@
               <td>{{ curso.id }}</td>
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
+              <td>{{ curso.acoes }}</td>
+              <td>
+              <a href="/curso/{{ curso.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+              </td>
             </tr>
             {% else %}
             <tr>
-              <td colspan="4" class="text-center">Nenhum curso cadastrado.</td>
+              <td colspan="5" class="text-center">Nenhum curso cadastrado.</td>
             </tr>
             {% endfor %}
           </tbody>
