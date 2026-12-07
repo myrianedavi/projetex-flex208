@@ -22,3 +22,27 @@ def cadastrar(nome, cargahoraria, semestre):
              "cargahoraria": cargahoraria, "semestre": semestre}
     lista_disciplina.append(disciplina)
     return disciplina
+
+
+def buscar(id_disciplina):
+    # Procura na lista o registro com o id informado
+    for disciplina in lista_disciplina:
+        if disciplina["id"] == id_disciplina:
+            return disciplina
+    return None
+
+
+def editar(id_disciplina, nome, cargahoraria, semestre):
+    disciplina = buscar(id_disciplina)
+    if disciplina is not None:
+        disciplina["nome"] = nome
+        disciplina["cargahoraria"] = cargahoraria
+        disciplina["semestre"] = semestre
+    return disciplina
+
+
+def remover(id_disciplina):
+    disciplina = buscar(id_disciplina)
+    if disciplina is not None:
+        lista_disciplina.remove(disciplina)
+    return disciplina
