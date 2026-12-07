@@ -109,7 +109,7 @@ def salvar_aluno():
 
 
 @app.route("/aluno/<int:id_aluno/remover", methods=["POST"])
-def remover_aluno(id_aluno)
+def remover_aluno(id_aluno):
     aluno_service.remover(id_aluno)
     return redirect("/aluno/")
 
@@ -153,7 +153,7 @@ def novo_professor():
 
 
 @app.route("/professor/<int:id_professor/remover", methods=["POST"])
-def remover_professor(id_professor)
+def remover_professor(id_professor):
     professor_service.remover(id_professor)
     return redirect("/professor/")
 

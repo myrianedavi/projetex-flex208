@@ -46,4 +46,4 @@ def remover(id_aluno):
     aluno = buscar(id_aluno)
     if aluno is not None:
         lista_aluno.remove(aluno)
-     return aluno
+    return aluno
