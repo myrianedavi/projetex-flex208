@@ -33,6 +33,10 @@
               <td>{{ aluno.cidade }}</td>
               <td>
       <a href="/aluno/{{ aluno.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+      <form action="/aluno/{{aluno.id }}/remover" method="post" class="d-inline"
+      onsubmit="return confirm('Confirma a remoção?')">
+    <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
+  </form>
             </td>
             </tr>
             {% else %}
