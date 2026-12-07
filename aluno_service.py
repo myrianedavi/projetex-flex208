@@ -40,8 +40,6 @@ def editar(id_aluno, nome, telefone, cidade):
     return aluno
 
 
-
-
 def remover(id_aluno):
     aluno = buscar(id_aluno)
     if aluno is not None:
