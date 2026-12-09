@@ -7,6 +7,8 @@ import disciplina_service
 
 app = Flask(__name__)
 
+# Rotas para atividades iniciais do Flask
+
 
 @app.route("/")
 def index():
@@ -38,10 +40,48 @@ def tabuada(n):
 def tabuadas():
     return render_template("tabuadas.html")
 
+
+
+# Rotas para o CRUD de alunos
+
+
 @app.route("/aluno/")
 def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
+
+@app.route("/aluno/novo")
+def novo_aluno():
+    return render_template("aluno/form.html", aluno=None)
+
+@app.route("/aluno/<int:id_aluno>/editar")
+def editar_aluno(id_aluno):
+    aluno = aluno_service.buscar(id_aluno)
+    if aluno is None:
+        return redirect("/aluno/")
+    return render_template("aluno/form.html", aluno=aluno)
+
+@app.route("/aluno/salvar", methods=["POST"])
+def salvar_aluno():
+    id_aluno = request.form["id"]
+    nome = request.form["nome"]
+    telefone = request.form["telefone"]
+    cidade = request.form["cidade"]
+
+    if id_aluno == "":
+        aluno_service.cadastrar(nome, telefone, cidade)
+    
+    else:
+         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
+    return redirect("/aluno/")
+
+
+@app.route("/aluno/<int>:id_aluno/remover", methods=["POST"])
+def remover_aluno(id_aluno):
+    aluno_service.remover(id_aluno)
+    return redirect("/aluno/")
+
+# Rotas para o CRUD de cursos
 
 @app.route("/curso/")
 def listar_curso():
@@ -73,52 +113,13 @@ def salvar_curso():
          curso_service.editar(int(id_curso), nome, area, acoes)
     return redirect("/curso/")
 
+@app.route("/curso/<int>:id_curso/remover", methods=["POST"])
+def remover_curso(id_curso):
+    curso_service.remover(id_curso)
+    return redirect("/curso/")
 
 
-
-
-
-@app.route("/aluno/novo")
-def novo_aluno():
-    return render_template("aluno/form.html", aluno=None)
-
-
-
-
-
-@app.route("/aluno/<int:id_aluno>/editar")
-def editar_aluno(id_aluno):
-    aluno = aluno_service.buscar(id_aluno)
-    if aluno is None:
-        return redirect("/aluno/")
-    return render_template("aluno/form.html", aluno=aluno)
-
-@app.route("/aluno/salvar", methods=["POST"])
-def salvar_aluno():
-    id_aluno = request.form["id"]
-    nome = request.form["nome"]
-    telefone = request.form["telefone"]
-    cidade = request.form["cidade"]
-
-    if id_aluno == "":
-        aluno_service.cadastrar(nome, telefone, cidade)
-    
-    else:
-         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
-    return redirect("/aluno/")
-
-
-@app.route("/aluno/<int:id_aluno/remover", methods=["POST"])
-def remover_aluno(id_aluno):
-    aluno_service.remover(id_aluno)
-    return redirect("/aluno/")
-
-
-
-
-
-
-
+# Rotas para o CRUD de professores
 
 @app.route("/professor/")
 def listar_professor():
@@ -142,16 +143,12 @@ def salvar_professor():
     return redirect("/professor/")
 
 
-
-
-
-
 @app.route("/professor/novo")
 def novo_professor():
     return render_template("professor/forme.html", professor=None)
 
 
-@app.route("/professor/<int:id_professor/remover", methods=["POST"])
+@app.route("/professor/<int>:id_professor/remover", methods=["POST"])
 def remover_professor(id_professor):
     professor_service.remover(id_professor)
     return redirect("/professor/")
@@ -160,7 +157,7 @@ def remover_professor(id_professor):
 
 
 
-
+# Rotas para o CRUD de disciplinas
 
 @app.route("/disciplina/")
 def listar_disciplina():
@@ -185,14 +182,14 @@ def salvar_disciplina():
     return redirect("/disciplina/")
 
 
-
-
-
 @app.route("/disciplina/novo")
 def novo_disciplina():
     return render_template("disciplina/former.html", disciplina=None)
 
-
+@app.route("/disciplina/<int>:id_disciplina/remover", methods=["POST"])
+def remover_disciplina(id_disciplina):
+    disciplina_service.remover(id_disciplina)
+    return redirect("/disciplina/")
 
 
 
