@@ -31,6 +31,12 @@
               <td>{{ professor.nome }}</td>
               <td>{{ professor.email }}</td>
               <td>{{ professor.titulacao }}</td>
+              <td>
+              <a href="/professor/{{ professor.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+               <form action="/professor/{{professor.id }}/remover" method="post" class="d-inline"
+      onsubmit="return confirm('Confirma a remoção?')">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
+              </form>
             </tr>
             {% else %}
             <tr>
