@@ -32,11 +32,12 @@
               <td>{{ disciplina.cargahoraria }}</td>
               <td>{{ disciplina.semestre }}</td>
               <td>
-              <a href="/disciplina/{{ disciplina.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
-               <form action="/disciplina/{{disciplina.id }}/remover" method="post" class="d-inline"
+      <a href="/disciplina/{{ disciplina.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+      <form action="/disciplina/{{disciplina.id }}/remover" method="post" class="d-inline"
       onsubmit="return confirm('Confirma a remoção?')">
-                <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
-              </form>
+    <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
+  </form>
+            </td>
             </tr>
             {% else %}
             <tr>

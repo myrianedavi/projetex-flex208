@@ -32,12 +32,13 @@
               <td>{{ curso.nome }}</td>
               <td>{{ curso.area }}</td>
               <td>{{ curso.acoes }}</td>
-              <td>
-              <a href="/curso/{{ curso.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
-               <form action="/curso/{{curso.id }}/remover" method="post" class="d-inline"
+               <td>
+      <a href="/curso/{{ curso.id }}/editar" class="btn btn-outline-primary btn-sm">Editar</a>
+      <form action="/curso/{{curso.id }}/remover" method="post" class="d-inline"
       onsubmit="return confirm('Confirma a remoção?')">
     <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
-              </td>
+  </form>
+            </td>
             </tr>
             {% else %}
             <tr>
