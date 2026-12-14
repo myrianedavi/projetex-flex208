@@ -50,6 +50,12 @@ def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
+
+@app.route("/aluno/relatorio")
+def relatorio_aluno():
+    alunos = aluno_service.listar()
+    return render_template("aluno/relatorio.html", alunos=alunos)
+
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
